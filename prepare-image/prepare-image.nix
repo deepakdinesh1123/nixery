@@ -145,6 +145,7 @@ let
     # Provide a few essentials that many programs expect:
     # - a /tmp directory,
     # - a /usr/bin/env for shell scripts that require it.
+    # - /etc/passwd and /etc/group for user/group resolution
     #
     # Note that in images that do not actually contain `coreutils`,
     # /usr/bin/env will be a dangling symlink.
@@ -153,7 +154,24 @@ let
     postBuild = ''
       mkdir -p $out/tmp
       mkdir -p $out/usr/bin
+      mkdir -p $out/etc
       ln -s ${coreutils}/bin/env $out/usr/bin/env
+
+      # Create /etc/passwd with nixery user (UID 65532)
+      cat > $out/etc/passwd << EOF
+nixery:x:65532:65532:nixery user:/home/nixery:/bin/sh
+root:x:0:0:root:/root:/bin/sh
+EOF
+
+      # Create /etc/group with nixery group (GID 65532)
+      cat > $out/etc/group << EOF
+nixery:x:65532:
+root:x:0:
+EOF
+
+      # Create home directory for nixery user
+      mkdir -p $out/home/nixery
+      chmod 755 $out/home/nixery
     '';
   };
 

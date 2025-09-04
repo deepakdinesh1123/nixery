@@ -54,8 +54,9 @@ type imageConfig struct {
 	} `json:"rootfs"`
 
 	Config struct {
-		Cmd []string `json:",omitempty"`
-		Env []string `json:",omitempty"`
+		Cmd  []string `json:",omitempty"`
+		Env  []string `json:",omitempty"`
+		User string   `json:",omitempty"`
 	} `json:"config"`
 }
 
@@ -83,6 +84,10 @@ func configLayer(arch string, hashes []string, cmd string) ConfigLayer {
 		c.Config.Cmd = []string{cmd}
 	}
 	c.Config.Env = []string{"SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt"}
+
+	// Set a non-root user (UID 65532, GID 65532)
+	// This is commonly used for nobody/nogroup
+	c.Config.User = "65532:65532"
 
 	j, _ := json.Marshal(c)
 
