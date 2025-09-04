@@ -10,7 +10,7 @@ Nixery is a Docker-compatible container registry that transparently builds and s
 - Support for custom package repositories
 - Multiple storage backends (Google Cloud Storage, filesystem)
 - Automatic popularity-based layer optimization
-- Non-root user security (runs as UID/GID 65532 by default)
+- Non-root user security (runs as valnix user with UID/GID 1024 by default)
 
 ## Architecture
 
@@ -181,8 +181,8 @@ nixery/
 ### Non-Root User Configuration
 Nixery images are configured to run as a non-root user by default for improved security:
 
-- **User**: `nixery` (UID 65532, GID 65532)
-- **Home Directory**: `/home/nixery`
+- **User**: `valnix` (UID 1024, GID 1024)
+- **Home Directory**: `/home/valnix`
 - **Shell**: `/bin/sh`
 
 The user and group are created in the image's `/etc/passwd` and `/etc/group` files during the build process. This prevents containers from running with root privileges, reducing security risks.

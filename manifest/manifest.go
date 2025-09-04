@@ -85,9 +85,9 @@ func configLayer(arch string, hashes []string, cmd string) ConfigLayer {
 	}
 	c.Config.Env = []string{"SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt"}
 
-	// Set a non-root user (UID 65532, GID 65532)
-	// This is commonly used for nobody/nogroup
-	c.Config.User = "65532:65532"
+	// Set a non-root user (UID 1024, GID 1024)
+	// Using valnix user for better security
+	c.Config.User = "1024:1024"
 
 	j, _ := json.Marshal(c)
 

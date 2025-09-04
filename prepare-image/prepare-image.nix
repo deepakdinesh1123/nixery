@@ -157,21 +157,21 @@ let
       mkdir -p $out/etc
       ln -s ${coreutils}/bin/env $out/usr/bin/env
 
-      # Create /etc/passwd with nixery user (UID 65532)
+      # Create /etc/passwd with valnix user (UID 1024)
       cat > $out/etc/passwd << EOF
-nixery:x:65532:65532:nixery user:/home/nixery:/bin/sh
+valnix:x:1024:1024:valnix user:/home/valnix:/bin/sh
 root:x:0:0:root:/root:/bin/sh
 EOF
 
-      # Create /etc/group with nixery group (GID 65532)
+      # Create /etc/group with valnix group (GID 1024)
       cat > $out/etc/group << EOF
-nixery:x:65532:
+valnix:x:1024:
 root:x:0:
 EOF
 
-      # Create home directory for nixery user
-      mkdir -p $out/home/nixery
-      chmod 755 $out/home/nixery
+      # Create home directory for valnix user
+      mkdir -p $out/home/valnix
+      chmod 755 $out/home/valnix
     '';
   };
 
